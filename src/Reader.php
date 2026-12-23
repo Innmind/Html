@@ -33,6 +33,7 @@ final class Reader
         }
 
         try {
+            /** @psalm-suppress ImpureMethodCall */
             return ($this->translate)(\Dom\HTMLDocument::createFromString(
                 $content,
                 \LIBXML_HTML_NOIMPLIED | \LIBXML_NOERROR,
