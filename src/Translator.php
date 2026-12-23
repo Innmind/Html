@@ -17,7 +17,7 @@ use Innmind\Xml\{
     Document\Type,
     Translator as XmlTranslator,
 };
-use Innmind\Validation\Is;
+use Innmind\Validation;
 use Innmind\Url\Url;
 use Innmind\Immutable\{
     Sequence,
@@ -185,7 +185,7 @@ final class Translator
                     $element
                         ->attribute('rel')
                         ->map(static fn($attribute) => $attribute->value())
-                        ->keep(Is::string()->nonEmpty()->asPredicate())
+                        ->keep(Validation\Type::string()->nonEmpty()->asPredicate())
                         ->match(
                             static fn($rel) => $rel,
                             static fn() => 'related',
